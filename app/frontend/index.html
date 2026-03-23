@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Recognition</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Image Recognition System</h1>
+      <p class="subtitle">Upload an image and predict</p>
+
+      <label for="imageInput" class="upload-box">
+        <span id="uploadText">Click to upload image</span>
+        <input type="file" id="imageInput" accept="image/*" hidden>
+      </label>
+
+      <div class="preview-section" id="previewSection" style="display:none;">
+        <img id="previewImage" src="" alt="Preview">
+      </div>
+
+      <div class="button-group">
+        <button id="predictBtn" disabled>Predict</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+
+      <div id="loadingSection" style="display:none;">
+        <p>Processing...</p>
+      </div>
+
+      <div id="resultSection" style="display:none;">
+        <h2>Result</h2>
+        <p><strong>Prediction:</strong> <span id="predictionText">-</span></p>
+        <p><strong>Confidence:</strong> <span id="confidenceText">-</span></p>
+        <div style="width:100%; background:#ddd; height:20px; border-radius:10px;">
+          <div id="confidenceBar" style="width:0%; height:100%; background:green; border-radius:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.0.2, pluggy-1.6.0
+rootdir: E:\My Projects\Image Rercoginition Project
+plugins: anyio-4.12.1
+collected 9 items
+
+tests\test_data_loader.py ...                                            [ 33%]
+tests\test_model.py ...                                                  [ 66%]
+tests\test_predict.py ...                                                [100%]
+
+============================== 9 passed in 7.41s ==============================

@@ -1,0 +1,46 @@
+from pathlib import Path
+from PIL import Image
+import numpy as np
+import tensorflow as tf
+
+from src.preprocessing import (
+    preprocess_and_save_image,
+    get_data_augmentation,
+    normalize_image
+)
+
+
+def test_preprocess_and_save_image(sample_image_file, output_image_file):
+    success, error = preprocess_and_save_image(
+        input_path=sample_image_file,
+        output_path=output_image_file,
+        target_size=(224, 224)
+    )
+
+    assert success is True
+    assert error is None
+    assert output_image_file.exists()
+
+    with Image.open(output_image_file) as img:
+        assert img.size == (224, 224)
+        assert img.mode == "RGB"
+
+
+def test_get_data_augmentation_returns_keras_model():
+    augmentation = get_data_augmentation()
+
+    assert augmentation is not None
+    assert hasattr(augmentation, "layers")
+    assert len(augmentation.layers) > 0
+
+
+def test_normalize_image_returns_scaled_tensor():
+    image = tf.constant(np.random.randint(0, 255, (224, 224, 3)), dtype=tf.uint8)
+    label = tf.constant(1)
+
+    normalized_image, normalized_label = normalize_image(image, label)
+
+    assert normalized_image.dtype == tf.float32
+    assert normalized_label.numpy() == 1
+    assert tf.reduce_min(normalized_image).numpy() >= 0.0
+    assert tf.reduce_max(normalized_image).numpy() <= 1.0

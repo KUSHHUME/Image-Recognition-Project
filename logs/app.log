@@ -1,0 +1,222 @@
+2026-03-18 13:05:50,018 | INFO | root | 🚀 Starting training...
+2026-03-18 13:05:55,028 | WARNING | absl | You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+2026-03-18 13:05:57,841 | WARNING | absl | You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+2026-03-18 13:06:02,924 | WARNING | absl | You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+2026-03-18 13:06:03,010 | INFO | root | ✅ Training completed.
+2026-03-18 13:06:31,095 | INFO | root | 📊 Starting evaluation...
+2026-03-18 13:06:31,196 | ERROR | root | ❌ Error occurred
+Traceback (most recent call last):
+  File "E:\My Projects\Image Rercoginition Project\main.py", line 159, in main
+    run_evaluate()
+    ~~~~~~~~~~~~^^
+  File "E:\My Projects\Image Rercoginition Project\main.py", line 82, in run_evaluate
+    evaluate_main()
+    ~~~~~~~~~~~~~^^
+  File "E:\My Projects\Image Rercoginition Project\src\evaluate.py", line 34, in main
+    _, val_ds = optimize_datasets(_, val_ds)
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "E:\My Projects\Image Rercoginition Project\src\data_loader.py", line 56, in optimize_datasets
+    train_ds = train_ds.cache().shuffle(1000).prefetch(buffer_size=autotune)
+               ^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'cache'
+2026-03-18 13:07:18,840 | INFO | root | 📊 Starting evaluation...
+2026-03-18 13:07:18,924 | ERROR | root | ❌ Error occurred
+Traceback (most recent call last):
+  File "E:\My Projects\Image Rercoginition Project\main.py", line 159, in main
+    run_evaluate()
+    ~~~~~~~~~~~~^^
+  File "E:\My Projects\Image Rercoginition Project\main.py", line 82, in run_evaluate
+    evaluate_main()
+    ~~~~~~~~~~~~~^^
+  File "E:\My Projects\Image Rercoginition Project\src\evaluate.py", line 37, in main
+    model = tf.keras.models.load_model(MODEL_PATH)
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\saving\saving_api.py", line 196, in load_model
+    return legacy_h5_format.load_model_from_hdf5(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        filepath,
+        ^^^^^^^^^
+    ...<2 lines>...
+        safe_mode=safe_mode,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\legacy_h5_format.py", line 137, in load_model_from_hdf5
+    model = saving_utils.model_from_config(
+        model_config, custom_objects=custom_objects
+    )
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\saving_utils.py", line 83, in model_from_config
+    return serialization.deserialize_keras_object(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        config,
+        ^^^^^^^
+    ...<2 lines>...
+        printable_module_name="layer",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\serialization.py", line 488, in deserialize_keras_object
+    deserialized_obj = cls.from_config(
+        cls_config,
+    ...<3 lines>...
+        },
+    )
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\models\model.py", line 823, in from_config
+    return functional_from_config(
+        cls, config, custom_objects=custom_objects
+    )
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\models\functional.py", line 561, in functional_from_config
+    process_layer(layer_data)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\models\functional.py", line 524, in process_layer
+    layer = saving_utils.model_from_config(
+        layer_data, custom_objects=custom_objects
+    )
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\saving_utils.py", line 83, in model_from_config
+    return serialization.deserialize_keras_object(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        config,
+        ^^^^^^^
+    ...<2 lines>...
+        printable_module_name="layer",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\serialization.py", line 488, in deserialize_keras_object
+    deserialized_obj = cls.from_config(
+        cls_config,
+    ...<3 lines>...
+        },
+    )
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\models\model.py", line 823, in from_config
+    return functional_from_config(
+        cls, config, custom_objects=custom_objects
+    )
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\models\functional.py", line 561, in functional_from_config
+    process_layer(layer_data)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\models\functional.py", line 524, in process_layer
+    layer = saving_utils.model_from_config(
+        layer_data, custom_objects=custom_objects
+    )
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\saving_utils.py", line 83, in model_from_config
+    return serialization.deserialize_keras_object(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        config,
+        ^^^^^^^
+    ...<2 lines>...
+        printable_module_name="layer",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\serialization.py", line 472, in deserialize_keras_object
+    (cls, cls_config) = class_and_config_for_serialized_keras_object(
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        config, module_objects, custom_objects, printable_module_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\serialization.py", line 353, in class_and_config_for_serialized_keras_object
+    raise ValueError(
+    ...<5 lines>...
+    )
+ValueError: Unknown layer: 'TrueDivide'. Please ensure you are using a `keras.utils.custom_object_scope` and that this object is included in the scope. See https://www.tensorflow.org/guide/keras/save_and_serialize#registering_the_custom_object for details.
+2026-03-18 13:08:02,203 | INFO | root | 🔍 Predicting image: E:\My Projects\Image Rercoginition Project\data\processed\cats\cat.0.jpg
+2026-03-18 13:08:02,246 | ERROR | root | ❌ Error occurred
+Traceback (most recent call last):
+  File "E:\My Projects\Image Rercoginition Project\main.py", line 164, in main
+    run_predict(args.image)
+    ~~~~~~~~~~~^^^^^^^^^^^^
+  File "E:\My Projects\Image Rercoginition Project\main.py", line 96, in run_predict
+    result = predict_image(str(image_path))
+  File "E:\My Projects\Image Rercoginition Project\src\predict.py", line 38, in predict_image
+    model = tf.keras.models.load_model(MODEL_PATH)
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\saving\saving_api.py", line 196, in load_model
+    return legacy_h5_format.load_model_from_hdf5(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        filepath,
+        ^^^^^^^^^
+    ...<2 lines>...
+        safe_mode=safe_mode,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\legacy_h5_format.py", line 137, in load_model_from_hdf5
+    model = saving_utils.model_from_config(
+        model_config, custom_objects=custom_objects
+    )
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\saving_utils.py", line 83, in model_from_config
+    return serialization.deserialize_keras_object(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        config,
+        ^^^^^^^
+    ...<2 lines>...
+        printable_module_name="layer",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\serialization.py", line 488, in deserialize_keras_object
+    deserialized_obj = cls.from_config(
+        cls_config,
+    ...<3 lines>...
+        },
+    )
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\models\model.py", line 823, in from_config
+    return functional_from_config(
+        cls, config, custom_objects=custom_objects
+    )
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\models\functional.py", line 561, in functional_from_config
+    process_layer(layer_data)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\models\functional.py", line 524, in process_layer
+    layer = saving_utils.model_from_config(
+        layer_data, custom_objects=custom_objects
+    )
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\saving_utils.py", line 83, in model_from_config
+    return serialization.deserialize_keras_object(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        config,
+        ^^^^^^^
+    ...<2 lines>...
+        printable_module_name="layer",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\serialization.py", line 488, in deserialize_keras_object
+    deserialized_obj = cls.from_config(
+        cls_config,
+    ...<3 lines>...
+        },
+    )
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\models\model.py", line 823, in from_config
+    return functional_from_config(
+        cls, config, custom_objects=custom_objects
+    )
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\models\functional.py", line 561, in functional_from_config
+    process_layer(layer_data)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\models\functional.py", line 524, in process_layer
+    layer = saving_utils.model_from_config(
+        layer_data, custom_objects=custom_objects
+    )
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\saving_utils.py", line 83, in model_from_config
+    return serialization.deserialize_keras_object(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        config,
+        ^^^^^^^
+    ...<2 lines>...
+        printable_module_name="layer",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\serialization.py", line 472, in deserialize_keras_object
+    (cls, cls_config) = class_and_config_for_serialized_keras_object(
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        config, module_objects, custom_objects, printable_module_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\legacy\saving\serialization.py", line 353, in class_and_config_for_serialized_keras_object
+    raise ValueError(
+    ...<5 lines>...
+    )
+ValueError: Unknown layer: 'TrueDivide'. Please ensure you are using a `keras.utils.custom_object_scope` and that this object is included in the scope. See https://www.tensorflow.org/guide/keras/save_and_serialize#registering_the_custom_object for details.
